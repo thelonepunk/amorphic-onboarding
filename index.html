@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory Partners | amorphic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1a1a2e;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-image {
+            max-width: 100%;
+            border-radius: 12px;
+            margin: 32px 0;
+        }
+
+        /* Sections */
+        section {
+            padding: 48px 0;
+            border-top: 1px solid #eee;
+        }
+
+        section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1a1a2e;
+        }
+
+        /* How it works */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin: 32px 0;
+        }
+
+        .flow-step {
+            background: #f8f9fa;
+            padding: 20px 24px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            max-width: 200px;
+        }
+
+        .flow-step .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #c9a227;
+            margin-bottom: 8px;
+        }
+
+        .flow-step .label {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            color: #ccc;
+        }
+
+        /* Benefits */
+        .benefits {
+            display: grid;
+            gap: 24px;
+        }
+
+        .benefit {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .benefit p {
+            color: #555;
+        }
+
+        /* Contact */
+        .contact-box {
+            background: #f8f9fa;
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            margin-bottom: 24px;
+            color: #555;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1fb855;
+        }
+
+        .whatsapp-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* FAQ placeholder */
+        .faq-placeholder {
+            background: #fff9e6;
+            border: 1px dashed #c9a227;
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+            color: #888;
+        }
+
+        footer .brand {
+            font-size: 1.25rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Form styles */
+        .factory-form {
+            max-width: 600px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group.full {
+            flex: 100%;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a1a2e;
+        }
+        
+        .form-actions {
+            margin-top: 24px;
+        }
+        
+        .submit-btn {
+            background: #1a1a2e;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .submit-btn:hover {
+            background: #2a2a4e;
+        }
+        
+        .submit-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+        
+        .form-error {
+            background: #fee;
+            color: #c00;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .form-success {
+            text-align: center;
+            padding: 48px 24px;
+            background: #f0fff0;
+            border-radius: 12px;
+        }
+        
+        .form-success .success-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+        
+        .form-success h3 {
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .flow {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .flow-step {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="https://amorphic.cloud" class="brand">amorphic</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Hero -->
+            <section class="hero">
+                <h1>Welcome, Partner</h1>
+                <p>A new way to work together. Less hassle, faster payment, more opportunity.</p>
+                <img src="illustration.png" alt="amorphic connects Clubs, Designers, and Factories" class="hero-image">
+            </section>
+
+            <!-- How it works -->
+            <section>
+                <h2>How It Works</h2>
+                <div class="flow">
+                    <div class="flow-step">
+                        <div class="number">1</div>
+                        <div class="label">Club orders</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="number">2</div>
+                        <div class="label">Designer creates</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="number">3</div>
+                        <div class="label">You receive files</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="number">4</div>
+                        <div class="label">You ship</div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: #555;">No middlemen. Direct connection. Simple process.</p>
+            </section>
+
+            <!-- What's different -->
+            <section>
+                <h2>What's Different</h2>
+                <div class="benefits">
+                    <div class="benefit">
+                        <div class="benefit-icon">📄</div>
+                        <div>
+                            <h3>Finished print files, every time</h3>
+                            <p>Generated directly from customer data. No file creation on your side. Zero error risk — if the file is correct, the print is correct.</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">💰</div>
+                        <div>
+                            <h3>Payment when you accept the order</h3>
+                            <p>Not 30 days later. Not 60. Now. Your cash flow, protected.</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">🎁</div>
+                        <div>
+                            <h3>Bonuses, not fines</h3>
+                            <p>Ship within 14 days, earn 15% extra. Need more time due to circumstances? We talk — no penalties.</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">1️⃣</div>
+                        <div>
+                            <h3>No minimum order</h3>
+                            <p>Single shirt, full team, same system. Get paid fairly for one-offs. Real clubs have roster changes year-round — we designed for that.</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">📈</div>
+                        <div>
+                            <h3>Grow by showing up</h3>
+                            <p>Register your products. The more you offer, the more you can sell. Customers choose; you fulfill.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ placeholder -->
+            <section>
+                <h2>Common Questions</h2>
+                <div class="faq-placeholder">
+                    <p>We're collecting questions from our partners.<br>This section will grow as we learn what matters most to you.</p>
+                </div>
+            </section>
+
+            <!-- Registration Form -->
+            <section id="register">
+                <h2>Register Your Factory</h2>
+                <p style="color: #555; margin-bottom: 24px;">Tell us about your business. We'll be in touch to discuss next steps.</p>
+                
+                <form id="factory-form" class="factory-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="factoryName">Factory / Company Name *</label>
+                            <input type="text" id="factoryName" name="name" required placeholder="e.g. Karachi Sportswear Ltd">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName">Contact Person *</label>
+                            <input type="text" id="contactName" name="contact_name" required placeholder="e.g. Ahmed Khan">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" name="contact_email" required placeholder="e.g. ahmed@factory.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactWhatsapp">WhatsApp Number *</label>
+                            <input type="tel" id="contactWhatsapp" name="contact_whatsapp" required placeholder="e.g. +92 300 1234567">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone (if different)</label>
+                            <input type="tel" id="contactPhone" name="contact_phone" placeholder="e.g. +92 42 1234567">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="addressStreet">Street Address</label>
+                            <input type="text" id="addressStreet" name="address_street" autocomplete="street-address" placeholder="e.g. 123 Industrial Area">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="addressCity">City *</label>
+                            <input type="text" id="addressCity" name="address_city" required autocomplete="address-level2" placeholder="e.g. Sialkot">
+                        </div>
+                        <div class="form-group">
+                            <label for="addressRegion">Region / State</label>
+                            <input type="text" id="addressRegion" name="address_region" autocomplete="address-level1" placeholder="e.g. Punjab">
+                        </div>
+                        <div class="form-group">
+                            <label for="addressCountry">Country *</label>
+                            <input type="text" id="addressCountry" name="address_country" required autocomplete="country-name" placeholder="e.g. Pakistan">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="website">Website (optional)</label>
+                            <input type="url" id="website" name="website" placeholder="e.g. https://www.factory.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="capabilities">What do you manufacture?</label>
+                            <textarea id="capabilities" name="capabilities" rows="3" placeholder="e.g. Sublimation jerseys, cut & sew, embroidery, screen printing..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="notes">Anything else you'd like us to know?</label>
+                            <textarea id="notes" name="notes" rows="2" placeholder="e.g. Minimum orders, lead times, certifications..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <div id="formError" class="form-error" style="display: none;"></div>
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span class="btn-text">Register Factory</span>
+                            <span class="btn-loading" style="display: none;">Submitting...</span>
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="formSuccess" class="form-success" style="display: none;">
+                    <div class="success-icon">✅</div>
+                    <h3>Registration Received!</h3>
+                    <p>Thanks for registering. We'll be in touch via WhatsApp within 24-48 hours to discuss next steps.</p>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section>
+                <h2>Questions?</h2>
+                <div class="contact-box">
+                    <p>Want to chat first? Reach out directly.</p>
+                    <a href="https://wa.me/4591947722" class="whatsapp-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Message on WhatsApp
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <span class="brand">amorphic</span>
+            <p>Partnership, not squeeze.</p>
+        </div>
+    </footer>
+    <script>
+    document.getElementById('factory-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const form = e.target;
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoading = submitBtn.querySelector('.btn-loading');
+        const formError = document.getElementById('formError');
+        const formSuccess = document.getElementById('formSuccess');
+        
+        // Hide error
+        formError.style.display = 'none';
+        
+        // Show loading
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline';
+        submitBtn.disabled = true;
+        
+        try {
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            const response = await fetch('https://amorphic.stelladevine.cloud/api/factory/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                form.style.display = 'none';
+                formSuccess.style.display = 'block';
+            } else {
+                formError.textContent = result.error || 'Something went wrong. Please try again.';
+                formError.style.display = 'block';
+            }
+        } catch (err) {
+            formError.textContent = 'Could not connect to server. Please try again.';
+            formError.style.display = 'block';
+        } finally {
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+            submitBtn.disabled = false;
+        }
+    });
+    </script>
+</body>
+</html>
